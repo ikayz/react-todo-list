@@ -6,12 +6,7 @@ import "./App.css"
 export default function App() {
   const [todos, setTodos] = useState(() => {
     const localValue = localStorage.getItem("ITEMS")
-    if (localValue == null) {
-      return [
-        { id: crypto.randomUUID(), title: "Learn React With This One Project by Web Dev Simplified", completed: true },
-        { id: crypto.randomUUID(), title: "Publish the React Todo List project to GitHub", completed: false }
-      ]
-    }
+    if (localValue == null) return []
 
     return JSON.parse(localValue)
   })
